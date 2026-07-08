@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Standalone v5: fonts, icons, and images embedded as data URIs -->
+<!-- Standalone v4: fonts, icons, and images embedded as data URIs -->
 
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>پرداخت — پروتوتایپ نسخه ۵</title>
+  <title>پرداخت — پروتوتایپ نسخه ۴</title>
   <style>
     @font-face {
       font-family: Vazirmatn;
@@ -215,32 +215,39 @@
     .flow-screen-body .page-title { margin-bottom: 2px; }
     .flow-screen-body .page-sub { margin-bottom: 8px; }
 
-    .flow-opt {
-      display: block;
-      width: 100%;
-      text-align: right;
+    .flow-scenario {
       border: 1.5px solid var(--line);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px 16px;
       background: #FFF;
-      cursor: pointer;
-      font-family: Vazirmatn, Tahoma, sans-serif;
-      transition: border-color .2s, background .2s;
     }
-    .flow-opt b {
+    .flow-scenario b {
       display: block;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 6px;
+      line-height: 1.45;
     }
-    .flow-opt span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-2);
-      line-height: 1.5;
+    .flow-mode-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
     }
-    .flow-opt:active { border-color: var(--red); background: #FFF5F5; }
+    .flow-mode {
+      flex: 1;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 8px;
+      background: #FAFAFA;
+      cursor: pointer;
+      font: 600 12px Vazirmatn, Tahoma, sans-serif;
+      color: var(--text);
+      transition: border-color .2s, background .2s;
+    }
+    .flow-mode:active {
+      border-color: var(--red);
+      background: #FFF5F5;
+    }
 
     .methods { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
@@ -264,7 +271,7 @@
 
     .method-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       width: 100%;
     }
@@ -286,6 +293,31 @@
       display: none !important;
     }
 
+    #screen-card-page {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #screen-card-page .scroll-area {
+      flex: 1;
+      min-height: 0;
+    }
+    #screen-card-page .scroll-area h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    #screen-card-page #card-page-foot {
+      flex-shrink: 0;
+    }
+    #screen-card-page.keypad-open .scroll-area {
+      padding-bottom: 12px;
+    }
+    #screen-card-page #keypad {
+      flex-shrink: 0;
+    }
+
     #screen-methods {
       overflow: hidden;
       display: flex;
@@ -299,9 +331,6 @@
     #screen-methods .bottom-bar {
       flex-shrink: 0;
       margin-top: auto;
-      z-index: 10;
-      background: #FFF;
-      border-top: 1px solid var(--line);
     }
 
     .btn-red:disabled {
@@ -462,6 +491,7 @@
 
     .method-radio {
       width: 20px; height: 20px;
+      margin-top: 2px;
       border: 2px solid #CCC; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
@@ -476,9 +506,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 24px 20px;
+      padding: 12px 24px calc(20px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--line);
       background: #FFF;
+      position: sticky;
+      bottom: 0;
+      z-index: 11;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, .06);
     }
     .amount-block span { display: block; font-size: 11px; color: var(--text-2); }
     .amount-block strong { font-size: 15px; font-weight: 700; }
@@ -1267,9 +1301,10 @@
     .keys .done { font-size: 15px; font-weight: 600; color: var(--blue); }
     .keys .bk { display: flex; align-items: center; justify-content: center; }
 
-    #screen-receipt.active { z-index: 10; }
+    #screen-receipt.active { z-index: 10; justify-content: center; min-height: 0; }
     .receipt-wrap {
-      flex: 1; display: flex; flex-direction: column; align-items: center;
+      flex: 0 1 auto; width: 100%; max-height: 100%; min-height: 0;
+      display: flex; flex-direction: column; align-items: center;
       padding: 60px 28px 32px; text-align: center; overflow-y: auto;
     }
     .receipt-wrap h2 { font-size: 20px; font-weight: 700; color: #2E7D32; margin: 14px 0 4px; }
@@ -1324,20 +1359,36 @@
           <div id="screen-flow" class="screen active">
             <header class="topbar">
               <div style="width:40px"></div>
-              <h1>پروتوتایپ پرداخت — نسخه ۵</h1>
+              <h1>پروتوتایپ پرداخت — نسخه ۴</h1>
               <div style="width:40px"></div>
             </header>
             <div class="scroll-area flow-screen-body">
               <h2 class="page-title">انتخاب سناریو</h2>
-              <p class="page-sub">وضعیت کارت ذخیره‌شده را انتخاب کنید.</p>
-              <button type="button" class="flow-opt" data-scenario="with-saved">
-                <b>کارت ذخیره داشته باشد</b>
-                <span>روش کارت از قبل انتخاب — فرم با اطلاعات رمزی</span>
-              </button>
-              <button type="button" class="flow-opt" data-scenario="without-saved">
-                <b>کارت ذخیره نداشته باشد</b>
-                <span>فرم خالی — کیبورد خودکار بعد از ۶۰۰ میلی‌ثانیه</span>
-              </button>
+              <p class="page-sub">سناریو و نوع نمایش فرم را انتخاب کنید.</p>
+
+              <div class="flow-scenario">
+                <b>۱. بدون کارت ذخیره</b>
+                <div class="flow-mode-row">
+                  <button type="button" class="flow-mode" data-scenario="no-saved" data-mode="single">تک صفحه</button>
+                  <button type="button" class="flow-mode" data-scenario="no-saved" data-mode="sheet">باتم شیت</button>
+                </div>
+              </div>
+
+              <div class="flow-scenario">
+                <b>۲. با کارت ذخیره — نمایش با متد</b>
+                <div class="flow-mode-row">
+                  <button type="button" class="flow-mode" data-scenario="saved-method" data-mode="single">تک صفحه</button>
+                  <button type="button" class="flow-mode" data-scenario="saved-method" data-mode="sheet">باتم شیت</button>
+                </div>
+              </div>
+
+              <div class="flow-scenario">
+                <b>۳. با کارت ذخیره — دیفالت در صفحه پرداخت</b>
+                <div class="flow-mode-row">
+                  <button type="button" class="flow-mode" data-scenario="saved-prefill" data-mode="single">تک صفحه</button>
+                  <button type="button" class="flow-mode" data-scenario="saved-prefill" data-mode="sheet">باتم شیت</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1419,6 +1470,21 @@
                 <span id="btn-pay-label">پرداخت</span>
               </button>
             </footer>
+          </div>
+
+          <div id="screen-card-page" class="screen">
+            <header class="topbar">
+              <button class="icon-btn" id="btn-back-card" type="button" aria-label="بازگشت">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <h1>اطلاعات کارت بانکی</h1>
+              <div style="width:40px"></div>
+            </header>
+            <div class="scroll-area" id="card-page-scroll">
+              <h2>اطلاعات کارت را وارد کنید:</h2>
+              <div id="card-page-form-slot"></div>
+            </div>
+            <div id="card-page-foot"></div>
           </div>
 
           <div id="screen-card" class="screen">
@@ -1566,8 +1632,11 @@
       digipay: 'پرداخت اعتباری دیجی‌پی'
     };
 
-    var HAS_SAVED_CARD = false;
-    var autoCardFocusTimer = null;
+    var FLOW = null;
+    var SCENARIO = null;
+    var FORM_MODE = 'sheet';
+    var maskingEditMode = false;
+    var expiryLocked = false;
 
     var SAVED_CARDS_DEMO_INITIAL = [
       {
@@ -1601,10 +1670,12 @@
     var isPaying = false;
     var otpCountdownTimer = null;
     var otpCountdownSec = 0;
+    var autoKeypadTimer = null;
 
     var screens = {
       flow: document.getElementById('screen-flow'),
       methods: document.getElementById('screen-methods'),
+      cardPage: document.getElementById('screen-card-page'),
       card: document.getElementById('screen-card'),
       receipt: document.getElementById('screen-receipt')
     };
@@ -1637,6 +1708,34 @@
     var btnPay = document.getElementById('btn-pay');
     var btnPayLabel = document.getElementById('btn-pay-label');
     var statusTime = document.getElementById('status-time');
+    var cardPageFormSlot = document.getElementById('card-page-form-slot');
+    var cardPageFoot = document.getElementById('card-page-foot');
+    var sheetFoot = document.querySelector('.sheet-foot');
+
+    function isNoSaved() { return SCENARIO === 'no-saved'; }
+    function isSavedMethod() { return SCENARIO === 'saved-method'; }
+    function isSavedPrefill() { return SCENARIO === 'saved-prefill'; }
+    function isSinglePage() { return FORM_MODE === 'single'; }
+    function usesPrefillPicklist() { return isSavedPrefill() || isSavedMethod(); }
+    function isCardMaskMode() { return savedCardMode; }
+    function shouldMaskExpiry() {
+      if (savedCardMode) return true;
+      if (expiryLocked && active !== 'month' && active !== 'year') return true;
+      return false;
+    }
+
+    function getFormScrollBody() {
+      if (isSinglePage()) {
+        return document.getElementById('card-page-scroll');
+      }
+      return sheetBody;
+    }
+
+    function isFormOpen() {
+      return isSinglePage()
+        ? screens.cardPage.classList.contains('active')
+        : screens.card.classList.contains('open');
+    }
 
     function toFa(s) {
       return String(s).replace(/\d/g, function (d) { return FA[+d]; });
@@ -1661,6 +1760,9 @@
         screens.card.classList.remove('open');
         screens.methods.classList.remove('sheet-visible');
       }
+      if (name !== 'cardPage') {
+        screens.cardPage.classList.remove('keypad-open');
+      }
       if (name === 'flow') {
         hideKeypad();
         blurFields();
@@ -1677,8 +1779,29 @@
           sheetBody.appendChild(cardFormFields);
         }
       }
+      if (sheetFoot && sheetFoot.parentNode !== cardSheet) {
+        cardSheet.appendChild(sheetFoot);
+      }
       if (keypad.parentNode !== cardSheet) {
         cardSheet.appendChild(keypad);
+      }
+    }
+
+    function ensureFormPlacement() {
+      if (!cardFormFields || !cardSheet) return;
+      if (isSinglePage()) {
+        if (cardPageFormSlot && cardFormFields.parentNode !== cardPageFormSlot) {
+          cardPageFormSlot.appendChild(cardFormFields);
+        }
+        if (cardPageFoot && sheetFoot && sheetFoot.parentNode !== cardPageFoot) {
+          cardPageFoot.appendChild(sheetFoot);
+        }
+        if (keypad.parentNode !== screens.cardPage) {
+          screens.cardPage.appendChild(keypad);
+        }
+      } else {
+        screens.cardPage.classList.remove('keypad-open');
+        ensureFormInSheet();
       }
     }
 
@@ -1692,6 +1815,8 @@
     function applyPrefillCard(card) {
       if (!card) return;
       savedCardMode = true;
+      maskingEditMode = false;
+      expiryLocked = true;
       state.card = card.number;
       state.month = card.month;
       state.year = card.year;
@@ -1701,35 +1826,55 @@
       clearOtpCountdown();
     }
 
-    function clearAutoCardFocus() {
-      if (autoCardFocusTimer) {
-        clearTimeout(autoCardFocusTimer);
-        autoCardFocusTimer = null;
+    function isCardFormOpen() {
+      return screens.card.classList.contains('open') || screens.cardPage.classList.contains('active');
+    }
+
+    function hasPrefilledCardInfo() {
+      return savedCardMode && state.card.length === 16 && state.month && state.year;
+    }
+
+    function clearAutoKeypad() {
+      if (autoKeypadTimer) {
+        clearTimeout(autoKeypadTimer);
+        autoKeypadTimer = null;
       }
     }
 
-    function scheduleAutoCardFocus() {
-      clearAutoCardFocus();
-      if (state.card.length || savedCardMode) return;
-      autoCardFocusTimer = setTimeout(function () {
-        autoCardFocusTimer = null;
-        if (!screens.card.classList.contains('open')) return;
-        if (state.card.length || savedCardMode) return;
-        focusField('card');
+    function scheduleAutoKeypad() {
+      clearAutoKeypad();
+      autoKeypadTimer = setTimeout(function () {
+        autoKeypadTimer = null;
+        if (!isCardFormOpen()) return;
+        if (hasPrefilledCardInfo()) {
+          focusField('cvv');
+        } else if (!state.card.length && !savedCardMode) {
+          focusField('card');
+        }
       }, 600);
     }
 
-    function chooseScenario(hasSaved) {
-      HAS_SAVED_CARD = hasSaved;
+    function chooseScenario(scenario, mode) {
+      SCENARIO = scenario;
+      FORM_MODE = mode || 'sheet';
+      FLOW = scenario === 'no-saved' ? 'inline' : (scenario === 'saved-method' ? 'saved' : 'prefill');
       selectedMethod = null;
       state = { card: '', month: '', year: '', cvv: '', otp: '' };
       savedCardMode = false;
+      maskingEditMode = false;
+      expiryLocked = false;
       otpSent = false;
       clearOtpCountdown();
-      clearAutoCardFocus();
+      clearAutoKeypad();
       document.querySelectorAll('.method').forEach(function (x) { x.classList.remove('selected'); });
 
-      if (hasSaved) {
+      if (isNoSaved()) {
+        resetSavedCardsDemo();
+        SAVED_CARDS = [];
+        SAVED_CARDS_INITIAL = [];
+        newCardFlow = true;
+        selectedHomeCardNumber = null;
+      } else if (isSavedPrefill()) {
         resetSavedCardsDemo();
         SAVED_CARDS = [SAVED_CARD_DATA];
         SAVED_CARDS_INITIAL = SAVED_CARDS.slice();
@@ -1737,20 +1882,26 @@
         newCardFlow = false;
         applyPrefillCard(SAVED_CARDS[0]);
       } else {
-        SAVED_CARDS_DEMO = [];
-        SAVED_CARDS = [];
-        SAVED_CARDS_INITIAL = [];
-        selectedHomeCardNumber = null;
-        newCardFlow = true;
+        resetSavedCardsDemo();
+        SAVED_CARDS = [SAVED_CARD_DATA];
+        SAVED_CARDS_INITIAL = SAVED_CARDS.slice();
+        selectedHomeCardNumber = SAVED_CARDS[0].number;
+        newCardFlow = false;
       }
 
-      screens.methods.classList.add('flow-prefill');
-      screens.methods.classList.remove('flow-saved', 'flow-inline');
-      selectCardMethodOnMethods();
-      ensureFormInSheet();
+      screens.methods.classList.toggle('flow-saved', isSavedMethod());
+      screens.methods.classList.toggle('flow-inline', isNoSaved());
+      screens.methods.classList.toggle('flow-prefill', isSavedPrefill());
+      ensureFormPlacement();
       renderHomeSavedCards();
+      selectCardMethodOnMethods();
       updatePayButton();
       show('methods');
+    }
+
+    function chooseFlow(flow) {
+      var scenario = flow === 'inline' ? 'no-saved' : (flow === 'saved' ? 'saved-method' : 'saved-prefill');
+      chooseScenario(scenario, 'sheet');
     }
 
     function clearOtpCountdown() {
@@ -1803,8 +1954,17 @@
     }
 
     function maskCardNumber(num) {
-      if (num.length < 16) return toFa(num);
-      return toFa(num.slice(0, 4)) + ' ' + toFa(num.slice(4, 6)) + '** **** ' + toFa(num.slice(12));
+      if (!num.length) return '';
+      if (num.length >= 16) {
+        return toFa(num.slice(0, 4)) + ' ' + toFa(num.slice(4, 6)) + '** **** ' + toFa(num.slice(12));
+      }
+      var out = toFa(num.slice(0, Math.min(4, num.length)));
+      if (num.length > 4) {
+        out += ' ' + toFa(num.slice(4, Math.min(6, num.length)));
+        if (num.length > 6) out += '** ****';
+        if (num.length > 12) out += ' ' + toFa(num.slice(12));
+      }
+      return out;
     }
 
     function maskSavedCard(num) {
@@ -1859,6 +2019,8 @@
 
     function startSheetNewCard() {
       savedCardMode = false;
+      maskingEditMode = false;
+      expiryLocked = false;
       state.card = '';
       state.month = '';
       state.year = '';
@@ -1872,6 +2034,8 @@
 
     function applySavedCard(card) {
       savedCardMode = true;
+      maskingEditMode = false;
+      expiryLocked = true;
       state.card = card.number;
       state.month = card.month;
       state.year = card.year;
@@ -1881,7 +2045,7 @@
       clearOtpCountdown();
       hideSavedCards();
       renderAll();
-      focusField('cvv');
+      scheduleAutoKeypad();
     }
 
     function clearSavedCardMode() {
@@ -1902,7 +2066,7 @@
         selectedHomeCardNumber = SAVED_CARDS[0] ? SAVED_CARDS[0].number : null;
         newCardFlow = !selectedHomeCardNumber;
       }
-      if (HAS_SAVED_CARD && state.card === number) {
+      if (isSavedPrefill() && state.card === number) {
         if (SAVED_CARDS[0]) applyPrefillCard(SAVED_CARDS[0]);
         else startSheetNewCard();
       }
@@ -1911,29 +2075,93 @@
     }
 
     function renderHomeSavedCards() {
-      ensureFormInSheet();
-      if (homeSavedCardsBox) homeSavedCardsBox.innerHTML = '';
-      if (methodSavedArea) methodSavedArea.classList.add('hide');
+      ensureFormPlacement();
+      if (!homeSavedCardsBox || isSavedPrefill()) {
+        if (homeSavedCardsBox) homeSavedCardsBox.innerHTML = '';
+        if (methodSavedArea) methodSavedArea.classList.add('hide');
+        return;
+      }
+      if (!homeSavedCardsBox || !isSavedMethod()) {
+        if (homeSavedCardsBox) homeSavedCardsBox.innerHTML = '';
+        if (methodSavedArea) methodSavedArea.classList.remove('hide');
+        return;
+      }
+
+      homeSavedCardsBox.innerHTML = SAVED_CARDS.map(function (card) {
+        var selected = !newCardFlow && selectedHomeCardNumber === card.number;
+        return '<div class="home-card-option' + (selected ? ' selected' : '') + '" data-home-card="' + card.number + '" role="button" tabindex="0">' +
+          '<div class="mini-saved-card">' +
+          '<button type="button" class="home-card-remove" data-remove-card="' + card.number + '" aria-label="حذف کارت">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m2 0v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7h12z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+          '</svg></button>' +
+          '<div class="mini-card-number">' + maskHomeCard(card.number) + '</div>' +
+          '<div class="mini-card-bank">' +
+          '<span class="mini-card-bank-name">' + card.bankName + '</span>' +
+          '<img src="' + card.logo + '" alt="">' +
+          '</div></div></div>';
+      }).join('') + (SAVED_CARDS.length > 0
+        ? '<div class="home-card-option home-new-card' + (newCardFlow ? ' selected' : '') + '" id="btn-add-card" role="button" tabindex="0">' +
+          '<div class="mini-saved-card mini-saved-card-new">' +
+          '<span class="home-new-card-plus">+</span>' +
+          '<span class="home-new-card-text">افزودن کارت جدید</span></div></div>'
+        : '');
+
+      if (methodSavedArea) {
+        methodSavedArea.classList.toggle('hide', SAVED_CARDS.length === 0);
+      }
+
+      homeSavedCardsBox.querySelectorAll('[data-home-card]').forEach(function (row) {
+        row.addEventListener('click', function (e) {
+          if (e.target.closest('[data-remove-card]')) return;
+          e.stopPropagation();
+          selectedHomeCardNumber = row.dataset.homeCard;
+          newCardFlow = false;
+          renderHomeSavedCards();
+        });
+      });
+      homeSavedCardsBox.querySelectorAll('[data-remove-card]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          removeSavedCard(btn.dataset.removeCard);
+        });
+      });
+      var addBtn = document.getElementById('btn-add-card');
+      if (addBtn) {
+        addBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          newCardFlow = true;
+          selectedHomeCardNumber = null;
+          renderHomeSavedCards();
+        });
+      }
     }
 
     function showKeypad() {
       keypad.classList.remove('hide');
-      cardSheet.classList.add('keypad-open');
+      if (isSinglePage() && screens.cardPage.classList.contains('active')) {
+        screens.cardPage.classList.add('keypad-open');
+      } else {
+        cardSheet.classList.add('keypad-open');
+      }
     }
     function hideKeypad() {
       keypad.classList.add('hide');
       cardSheet.classList.remove('keypad-open');
+      screens.cardPage.classList.remove('keypad-open');
     }
 
     function scrollFieldIntoView(name) {
       var field = document.getElementById('f-' + name);
-      if (!field || !sheetBody) return;
+      var scrollBody = getFormScrollBody();
+      if (!field || !scrollBody) return;
       var block = field.closest('.field-wrap') || field;
       requestAnimationFrame(function () {
         setTimeout(function () {
           if (keypad.classList.contains('hide')) return;
           var keypadH = keypad.offsetHeight;
-          var bodyRect = sheetBody.getBoundingClientRect();
+          var bodyRect = scrollBody.getBoundingClientRect();
           var fieldRect = block.getBoundingClientRect();
           var gap = 8;
           var maxBottom = bodyRect.bottom - keypadH - gap;
@@ -1944,7 +2172,7 @@
             delta = -(bodyRect.top + gap - fieldRect.top);
           }
           if (delta) {
-            sheetBody.scrollBy({ top: delta, behavior: 'smooth' });
+            scrollBody.scrollBy({ top: delta, behavior: 'smooth' });
           }
         }, 80);
       });
@@ -1960,55 +2188,100 @@
     function renderSavedCardsDropdown() {
       if (!savedCardsBox) return;
 
-      if (active !== 'card') {
+      if (usesPrefillPicklist()) {
+        if (active !== 'card') {
+          hideSavedCards();
+          savedCardsBox.innerHTML = '';
+          return;
+        }
+        if (!savedCardMode && !state.card.length) {
+          hideSavedCards();
+          savedCardsBox.innerHTML = '';
+          return;
+        }
+        var prefillMatches = getPrefillDropdownCards();
+        if (!prefillMatches.length) {
+          hideSavedCards();
+          savedCardsBox.innerHTML = '';
+          return;
+        }
+        var showAddNew = shouldShowPrefillAddNew();
+        var headerHtml = showAddNew
+          ? '<button type="button" class="saved-card-add-new" id="btn-sheet-add-card">' +
+            '<span class="saved-card-add-new-icon" aria-hidden="true">+</span>' +
+            '<span class="saved-card-add-new-text">وارد کردن کارت جدید</span>' +
+            '</button>' +
+            '<hr class="saved-card-divider">'
+          : '';
+        savedCardsBox.innerHTML = headerHtml +
+          prefillMatches.map(function (card) {
+            return '<div class="saved-card-row-v4">' +
+              '<button type="button" class="saved-card-remove-v4" data-remove-card="' + card.number + '" aria-label="حذف">' +
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m2 0v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7h12z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+              '</svg></button>' +
+              '<button type="button" class="saved-card-num-v4" data-card-number="' + card.number + '">' + maskPicklistCard(card.number) + '</button>' +
+              '<button type="button" class="saved-card-pick-v4" data-card-number="' + card.number + '" aria-label="انتخاب کارت">' +
+              '<img src="' + card.logo + '" alt="">' +
+              '</button></div>';
+          }).join('');
+        savedCardsBox.classList.add('v4-picklist');
+        savedCardsBox.classList.remove('hide');
+        var cardFieldWrap = document.getElementById('card-field-wrap');
+        if (cardFieldWrap) cardFieldWrap.classList.add('has-saved-list');
+
+        var addCardBtn = document.getElementById('btn-sheet-add-card');
+        if (addCardBtn) {
+          addCardBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            startSheetNewCard();
+          });
+        }
+        savedCardsBox.querySelectorAll('[data-card-number]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var picked = getSheetSavedCards().find(function (c) {
+              return c.number === btn.dataset.cardNumber;
+            });
+            if (picked) applySavedCard(picked);
+          });
+        });
+        savedCardsBox.querySelectorAll('[data-remove-card]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            removeSavedCard(btn.dataset.removeCard);
+          });
+        });
+        return;
+      }
+
+      savedCardsBox.classList.remove('v4-picklist');
+      if (active !== 'card' || state.card.length >= 16 || savedCardMode) {
         hideSavedCards();
         savedCardsBox.innerHTML = '';
         return;
       }
-      if (!savedCardMode && !state.card.length) {
+      var matches = getMatchingSavedCards();
+      if (!matches.length) {
         hideSavedCards();
         savedCardsBox.innerHTML = '';
         return;
       }
-      var prefillMatches = getPrefillDropdownCards();
-      if (!prefillMatches.length) {
-        hideSavedCards();
-        savedCardsBox.innerHTML = '';
-        return;
-      }
-      var showAddNew = shouldShowPrefillAddNew();
-      var headerHtml = showAddNew
-        ? '<button type="button" class="saved-card-add-new" id="btn-sheet-add-card">' +
-          '<span class="saved-card-add-new-icon" aria-hidden="true">+</span>' +
-          '<span class="saved-card-add-new-text">وارد کردن کارت جدید</span>' +
+      savedCardsBox.innerHTML = matches.map(function (card) {
+        return '<div class="saved-card-row">' +
+          '<button type="button" class="saved-card-item" data-card-number="' + card.number + '">' +
+          '<img src="' + card.logo + '" alt="">' +
+          '<span class="saved-card-num">' + maskSavedCard(card.number) + '</span>' +
           '</button>' +
-          '<hr class="saved-card-divider">'
-        : '';
-      savedCardsBox.innerHTML = headerHtml +
-        prefillMatches.map(function (card) {
-          return '<div class="saved-card-row-v4">' +
-            '<button type="button" class="saved-card-remove-v4" data-remove-card="' + card.number + '" aria-label="حذف">' +
-            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-            '<path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m2 0v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7h12z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
-            '</svg></button>' +
-            '<button type="button" class="saved-card-num-v4" data-card-number="' + card.number + '">' + maskPicklistCard(card.number) + '</button>' +
-            '<button type="button" class="saved-card-pick-v4" data-card-number="' + card.number + '" aria-label="انتخاب کارت">' +
-            '<img src="' + card.logo + '" alt="">' +
-            '</button></div>';
-        }).join('');
-      savedCardsBox.classList.add('v4-picklist');
+          '<button type="button" class="saved-card-remove" data-remove-card="' + card.number + '" aria-label="حذف">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+          '</button></div>';
+      }).join('');
       savedCardsBox.classList.remove('hide');
       var cardFieldWrap = document.getElementById('card-field-wrap');
       if (cardFieldWrap) cardFieldWrap.classList.add('has-saved-list');
-
-      var addCardBtn = document.getElementById('btn-sheet-add-card');
-      if (addCardBtn) {
-        addCardBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          startSheetNewCard();
-        });
-      }
       savedCardsBox.querySelectorAll('[data-card-number]').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -2041,7 +2314,7 @@
         el.classList.toggle('focused', el.dataset.field === name);
       });
       renderAll();
-      expandSheet();
+      if (!isSinglePage()) expandSheet();
       showKeypad();
       scrollFieldIntoView(name);
       if (name === 'card') renderSavedCardsDropdown();
@@ -2129,7 +2402,7 @@
 
       for (var i = 0; i < 4; i++) {
         var chunk = d.slice(i * 4, i * 4 + 4);
-        cardSpans[i].innerHTML = cardGroupHtml(chunk, savedCardMode, i, d.length);
+        cardSpans[i].innerHTML = cardGroupHtml(chunk, isCardMaskMode(), i, d.length);
         cardSpans[i].classList.remove('ph');
       }
 
@@ -2180,7 +2453,12 @@
       el.classList.toggle('ph', !val);
     }
 
-    function setVal(el, val, ph, showCaret) {
+    function setVal(el, val, ph, showCaret, masked) {
+      if (masked && val.length) {
+        renderPlaceholderField(el, val, ph || '', showCaret, true);
+        el.classList.toggle('ph', !val.length);
+        return;
+      }
       if (ph && val.length < ph.length) {
         renderPlaceholderField(el, val, ph, showCaret, false);
         return;
@@ -2191,7 +2469,7 @@
     }
 
     function setExpiryVal(el, val, ph, showCaret) {
-      renderPlaceholderField(el, val, ph, showCaret, savedCardMode);
+      renderPlaceholderField(el, val, ph, showCaret, shouldMaskExpiry());
     }
 
     function renderAll() {
@@ -2210,11 +2488,11 @@
         fYear.classList.toggle('ph', !state.year.length);
         fYear.classList.toggle('filled', state.year.length > 0);
       }
-      setVal(vCvv, state.cvv, '', active === 'cvv');
-      setVal(vOtp, state.otp, '', active === 'otp');
+      setVal(vCvv, state.cvv, '', active === 'cvv', true);
+      setVal(vOtp, state.otp, '', active === 'otp', true);
       if (!otpCountdownTimer) {
         if (!otpSent) {
-          btnOtp.disabled = !(state.card.length === 16 && state.cvv.length >= 3);
+          btnOtp.disabled = !(state.card.length === 16 && state.cvv.length === 4);
           btnOtpLabel.textContent = 'دربافت رمز پویا';
         } else {
           btnOtp.disabled = false;
@@ -2241,6 +2519,10 @@
       }
       if (key === 'card' && savedCardMode && state.card.length < 16) {
         savedCardMode = false;
+        maskingEditMode = true;
+        expiryLocked = true;
+        state.month = '';
+        state.year = '';
       }
       state[key] += d;
       renderAll();
@@ -2272,6 +2554,8 @@
         }
         if (!state.card.length) {
           savedCardMode = false;
+          maskingEditMode = false;
+          expiryLocked = false;
           state.month = '';
           state.year = '';
         }
@@ -2352,49 +2636,81 @@
     }
 
     function openCardSheet() {
-      ensureFormInSheet();
+      ensureFormPlacement();
       otpSent = false;
       clearOtpCountdown();
-      clearAutoCardFocus();
+      clearAutoKeypad();
       btnOtp.classList.remove('loading');
       btnOtpLabel.textContent = 'دربافت رمز پویا';
 
-      if (HAS_SAVED_CARD) {
+      if (isNoSaved() || newCardFlow) {
+        state = { card: '', month: '', year: '', cvv: '', otp: '' };
+        savedCardMode = false;
+        maskingEditMode = false;
+        expiryLocked = false;
+        renderAll();
+      } else if (isSavedPrefill()) {
         var prefillCard = SAVED_CARDS[0] || SAVED_CARD_DATA;
         applyPrefillCard(prefillCard);
         renderAll();
+      } else if (selectedHomeCardNumber) {
+        var picked = SAVED_CARDS.find(function (c) {
+          return c.number === selectedHomeCardNumber;
+        });
+        if (picked) {
+          savedCardMode = true;
+          maskingEditMode = false;
+          expiryLocked = true;
+          state.card = picked.number;
+          state.month = picked.month;
+          state.year = picked.year;
+          state.cvv = '';
+          state.otp = '';
+          renderAll();
+        }
       } else {
         state = { card: '', month: '', year: '', cvv: '', otp: '' };
         savedCardMode = false;
+        maskingEditMode = false;
+        expiryLocked = false;
         renderAll();
       }
 
-      screens.card.classList.add('open');
-      screens.methods.classList.add('sheet-visible');
-      expandSheet();
+      if (isSinglePage()) {
+        show('cardPage');
+      } else {
+        screens.card.classList.add('open');
+        screens.methods.classList.add('sheet-visible');
+        expandSheet();
+      }
       blurFields();
       hideKeypad();
-      scheduleAutoCardFocus();
+      scheduleAutoKeypad();
     }
 
     function closeCardSheet() {
-      clearAutoCardFocus();
+      clearAutoKeypad();
       screens.card.classList.remove('open');
       screens.methods.classList.remove('sheet-visible');
       collapseSheet();
       hideKeypad();
       blurFields();
       hideSavedCards();
+      if (screens.cardPage.classList.contains('active')) {
+        show('methods');
+      }
     }
 
     function resetForm() {
-      var hasSaved = HAS_SAVED_CARD;
+      var scenario = SCENARIO;
       selectedMethod = null;
       state = { card: '', month: '', year: '', cvv: '', otp: '' };
       savedCardMode = false;
+      maskingEditMode = false;
+      expiryLocked = false;
       otpSent = false;
       clearOtpCountdown();
-      clearAutoCardFocus();
+      clearAutoKeypad();
       btnOtp.classList.remove('loading');
       btnOtpLabel.textContent = 'دربافت رمز پویا';
       isPaying = false;
@@ -2405,29 +2721,39 @@
       hideKeypad();
       hideSavedCards();
       document.querySelectorAll('.method').forEach(function (x) { x.classList.remove('selected'); });
-      if (hasSaved) {
+      if (isNoSaved()) {
+        resetSavedCardsDemo();
+        SAVED_CARDS = [];
+        newCardFlow = true;
+        selectedHomeCardNumber = null;
+      } else if (isSavedPrefill()) {
         resetSavedCardsDemo();
         SAVED_CARDS = SAVED_CARDS_INITIAL.slice();
         selectedHomeCardNumber = SAVED_CARDS[0] ? SAVED_CARDS[0].number : null;
         newCardFlow = false;
-        if (SAVED_CARDS[0]) applyPrefillCard(SAVED_CARDS[0]);
-        selectCardMethodOnMethods();
-      } else {
-        SAVED_CARDS_DEMO = [];
-        SAVED_CARDS = [];
-        selectedHomeCardNumber = null;
-        newCardFlow = true;
+        applyPrefillCard(SAVED_CARDS[0]);
+      } else if (isSavedMethod()) {
+        resetSavedCardsDemo();
+        SAVED_CARDS = SAVED_CARDS_INITIAL.slice();
+        selectedHomeCardNumber = SAVED_CARDS[0] ? SAVED_CARDS[0].number : null;
+        newCardFlow = false;
       }
+      ensureFormPlacement();
       renderHomeSavedCards();
       renderAll();
+      selectCardMethodOnMethods();
       show('methods');
     }
 
     function resetToFlowScreen() {
-      HAS_SAVED_CARD = false;
+      SCENARIO = null;
+      FORM_MODE = 'sheet';
+      FLOW = null;
       selectedMethod = null;
       state = { card: '', month: '', year: '', cvv: '', otp: '' };
       savedCardMode = false;
+      maskingEditMode = false;
+      expiryLocked = false;
       SAVED_CARDS_INITIAL = [];
       SAVED_CARDS = [];
       resetSavedCardsDemo();
@@ -2435,16 +2761,18 @@
       newCardFlow = false;
       otpSent = false;
       clearOtpCountdown();
-      clearAutoCardFocus();
+      clearAutoKeypad();
       isPaying = false;
       screens.card.classList.remove('open');
       screens.methods.classList.remove('sheet-visible');
+      screens.cardPage.classList.remove('keypad-open');
       collapseSheet();
       blurFields();
       hideKeypad();
       hideSavedCards();
       document.querySelectorAll('.method').forEach(function (x) { x.classList.remove('selected'); });
       screens.methods.classList.remove('flow-saved', 'flow-inline', 'flow-prefill');
+      ensureFormPlacement();
       renderHomeSavedCards();
       renderAll();
       updatePayButton();
@@ -2474,6 +2802,7 @@
         btnConfirm.classList.remove('loading');
         screens.card.classList.remove('open');
         screens.methods.classList.remove('sheet-visible');
+        screens.cardPage.classList.remove('keypad-open');
         show('receipt');
       }, 2000);
     }
@@ -2481,13 +2810,14 @@
     btnPay.addEventListener('click', handlePayClick);
     document.getElementById('overlay-close').addEventListener('click', closeCardSheet);
 
-    document.querySelectorAll('#screen-flow .flow-opt').forEach(function (btn) {
+    document.querySelectorAll('.flow-mode').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        chooseScenario(btn.dataset.scenario === 'with-saved');
+        chooseScenario(btn.dataset.scenario, btn.dataset.mode);
       });
     });
 
     document.getElementById('btn-back-flow').addEventListener('click', resetToFlowScreen);
+    document.getElementById('btn-back-card').addEventListener('click', closeCardSheet);
 
     document.querySelectorAll('.method').forEach(function (m) {
       m.addEventListener('click', function (e) {
@@ -2534,7 +2864,7 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (!screens.card.classList.contains('open') || !active) return;
+      if (!isFormOpen() || !active) return;
       var d = fromFa(e.key);
       if (d) { insertDigit(d); e.preventDefault(); }
       else if (e.key === 'Backspace') { backspace(); e.preventDefault(); }
@@ -2542,8 +2872,9 @@
       else if (e.key === 'Escape') { hideKeypad(); blurFields(); e.preventDefault(); }
     });
 
-    ensureFormInSheet();
-    resetToFlowScreen();
+    ensureFormPlacement();
+    updatePayButton();
+    updateStatusTime();
     setInterval(updateStatusTime, 30000);
 
     window.addEventListener('pageshow', function (e) {
